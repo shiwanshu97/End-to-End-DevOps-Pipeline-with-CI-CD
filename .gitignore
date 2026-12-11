@@ -34,3 +34,7 @@ build/
 
 # Planning
 .planning/
+# Environment variables and secrets
+.env
+.env.*
+!.env.example

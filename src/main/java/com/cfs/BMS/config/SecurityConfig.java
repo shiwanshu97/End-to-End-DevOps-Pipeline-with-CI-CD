@@ -1,3 +1,4 @@
+
 package com.cfs.BMS.config;
 
 import com.cfs.BMS.security.JwtAuthFilter;
@@ -30,19 +31,33 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // public reads
-                        .requestMatchers(HttpMethod.GET, "/api/**/movies/**", "/api/**/cities/**",
-                                "/api/**/theaters/**", "/api/**/shows/**", "/api/**/screens/**",
-                                "/api/**/seats/**").permitAll()
-                        .requestMatchers("/api/**/users/register", "/api/**/users/login",
-                                "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html",
-                                "/actuator/health", "/actuator/info").permitAll()
-                        // bookings require auth; POST holds + creates
-                        .requestMatchers(HttpMethod.POST, "/api/**/bookings/**").authenticated()
-                        .requestMatchers(HttpMethod.PUT, "/api/**/bookings/**").authenticated()
+                        // Public read endpoints
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/movies/**",
+                                "/api/cities/**",
+                                "/api/theaters/**",
+                                "/api/shows/**",
+                                "/api/screens/**",
+                                "/api/seats/**").permitAll()
+
+                        // Public registration, login, and documentation endpoints
+                        .requestMatchers(
+                                "/api/users/register",
+                                "/api/users/login",
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/actuator/health",
+                                "/actuator/info").permitAll()
+
+                        // Booking creation and updates require authentication
+                        .requestMatchers(HttpMethod.POST, "/api/bookings/**").authenticated()
+                        .requestMatchers(HttpMethod.PUT, "/api/bookings/**").authenticated()
+
                         .anyRequest().permitAll()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+
         return http.build();
     }
 }

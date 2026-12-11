@@ -1,12 +1,31 @@
+
+# Maven build output
 target/
-.mvn/
-mvnw
-mvnw.cmd
+
+# Git files
 .git/
 .gitignore
 .gitattributes
+
+# Logs
 *.log
-Dockerfile
+
+# Docker files
 .dockerignore
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Existing UI assets (not required for backend build)
 UI/
-README.md
