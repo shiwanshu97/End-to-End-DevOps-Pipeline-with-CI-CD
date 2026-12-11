@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
@@ -13,10 +14,13 @@ const Home: React.FC = () => {
     const fetchMovies = async () => {
       try {
         const data = await MovieAPI.getAll();
-        setMovies(data);
+
+        // Backend returns a paginated response.
+        setMovies(Array.isArray(data) ? data : (data?.content ?? []));
       } catch (error) {
         console.error('Error fetching movies:', error);
-        // Fallback mock data if backend is not running
+
+        // Fallback mock data if backend is unavailable.
         setMovies([
           { id: 1, title: 'Pushpa 2: The Rule', genre: 'Action/Thriller', rating: 9.2, language: 'Telugu', posterUrl: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2670&auto=format&fit=crop' },
           { id: 2, title: 'Kalki 2898 AD', genre: 'Sci-Fi/Action', rating: 8.9, language: 'Hindi', posterUrl: 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=2670&auto=format&fit=crop' },
@@ -33,22 +37,22 @@ const Home: React.FC = () => {
     <main>
       <Navbar />
       <Hero />
-      
+
       <div style={{ marginTop: '-4rem', position: 'relative', zIndex: 10 }}>
         <MovieGrid title="Now Showing" movies={movies} />
       </div>
-      
+
       {/* Value Proposition */}
       <section style={{ padding: '6rem 0', background: 'linear-gradient(to bottom, transparent, rgba(225, 29, 72, 0.05))' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
             <h2 style={{ fontSize: '3rem', marginBottom: '1.5rem', letterSpacing: '-1px' }}>The Ultimate Cinema Experience</h2>
             <p style={{ color: 'var(--text-muted)', maxWidth: '700px', margin: '0 auto', fontSize: '1.1rem' }}>
-              From IMAX to 4DX, explore the most immersive ways to watch your favorite movies. 
+              From IMAX to 4DX, explore the most immersive ways to watch your favorite movies.
               Exclusive offers, seamless bookings, and the best seats in the house.
             </p>
           </div>
-          
+
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
             {[
               { icon: Shield, title: 'Secure Booking', desc: 'Verified theaters and secure payment gateways for a worry-free experience.' },
@@ -56,13 +60,13 @@ const Home: React.FC = () => {
               { icon: Heart, title: 'Exclusive Rewards', desc: 'Earn points on every booking and redeem them for free tickets and popcorn.' },
             ].map((feature, i) => (
               <div key={i} className="glass-effect" style={{ padding: '2.5rem', borderRadius: '24px', transition: 'var(--transition)' }}>
-                <div style={{ 
-                  width: '60px', 
-                  height: '60px', 
-                  borderRadius: '16px', 
-                  background: 'var(--primary)', 
-                  display: 'flex', 
-                  alignItems: 'center', 
+                <div style={{
+                  width: '60px',
+                  height: '60px',
+                  borderRadius: '16px',
+                  background: 'var(--primary)',
+                  display: 'flex',
+                  alignItems: 'center',
                   justifyContent: 'center',
                   marginBottom: '1.5rem',
                   color: 'white'
